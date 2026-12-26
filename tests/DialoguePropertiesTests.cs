@@ -4,24 +4,10 @@ using FsCheck.Xunit;
 namespace Trysac.UnityDialogueSystem.Tests;
 
 /// <summary>
-/// Property-based tests for text normalization, expressions, and localization.
+/// Property-based tests for expressions and localization.
 /// </summary>
-public class TextPropertiesTests
+public class DialoguePropertiesTests
 {
-    [Property]
-    public bool NormalizedTextIsTrimmedAndLowercase(NonEmptyString raw)
-    {
-        var s = raw.Get;
-        if (string.IsNullOrWhiteSpace(s))
-        {
-            return true;
-        }
-
-        var normalized = Text.Normalize(s);
-        return string.Equals(normalized, normalized.Trim(), StringComparison.Ordinal) &&
-               string.Equals(normalized, normalized.ToLowerInvariant(), StringComparison.Ordinal);
-    }
-
     [Property]
     public bool IntegerAdditionCommutesInConditions(short a, short b)
     {

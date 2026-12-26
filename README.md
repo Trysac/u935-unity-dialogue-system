@@ -8,6 +8,13 @@ Engine-independent branching game dialogue runtime for Unity and .NET. Loads JSO
 - **Static type-checking at load**: Typos in node IDs, undeclared variable names, or comparing an `int` with a `bool` throw `DialogueException` during `DialogueGraph.Load` before play starts.
 - **Bounded execution**: Enforces configurable caps on JSON payload size (1 MiB), node count (10,000), options per choice (32), expression length (1,000 chars), AST depth (32), and non-interactive node loops (1,000 steps).
 
+## Scope and integration
+
+This is the logic core: plain C# with no Unity API, no scene components and no Unity package. It targets .NET 10,
+which Unity does not load, so a Unity project has to bring the sources in and adapt them to its C# version. Your
+`MonoBehaviour` then calls `Start`, `Advance` and `Choose` and draws each `DialogueStep`. It has not been tested in
+Unity.
+
 ## Usage
 
 ```csharp
